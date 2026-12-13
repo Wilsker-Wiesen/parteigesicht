@@ -1,4 +1,6 @@
 <meta charset="utf-8">
+<!-- Anonyme Nutzungszählung: jeder App-Start zählt einmal; keine Cookies, keine IP, keine Geräte-Kennung. Eigene Geräte ausnehmen: Adresse einmal mit ?nicht-zaehlen öffnen (rückgängig: ?wieder-zaehlen). Auswertung: https://nutzung.wilsker-wiesen.workers.dev/statistik -->
+<script>(function(){try{var q=location.search,k="nutzung-aus";if(/[?&]nicht-zaehlen/.test(q))localStorage.setItem(k,"1");if(/[?&]wieder-zaehlen/.test(q))localStorage.removeItem(k);if(localStorage.getItem(k)||!/\.github\.io$/.test(location.hostname))return;navigator.sendBeacon("https://nutzung.wilsker-wiesen.workers.dev/z","parteigesicht")}catch(e){}})();</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Parteigesicht</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -601,7 +603,7 @@ function renderMenu() {
       <button class="next ghost" id="mkcode" type="button" ${mode === "none" ? "disabled" : ""}>Code erzeugen</button>
       <button class="next ghost" id="joincode" type="button">Code eingeben</button>
     </div>
-    <p class="note">Fotos: Wikimedia Commons (freie Lizenzen, Urheber unter jedem Bild). Personen und Ämter: Wikidata und abgeordnetenwatch.de. Stand ${IX.generated}. Hintergründe sind weichgezeichnet, damit Logos und Plakate nichts verraten.</p>`;
+    <p class="note">Fotos: Wikimedia Commons (freie Lizenzen, Urheber unter jedem Bild). Personen und Ämter: Wikidata und abgeordnetenwatch.de. Stand ${IX.generated}. Hintergründe sind weichgezeichnet, damit Logos und Plakate nichts verraten. Diese App zählt anonym, wie oft sie gestartet wird – ohne Cookies, ohne IP-Adresse, ohne Gerätekennung.</p>`;
 
   document.getElementById("lv-all").onclick = () => { settings.levels = null; store.set("settings", settings); renderMenu(); };
   document.querySelectorAll("#levels [data-l]").forEach(b => b.onclick = () => {
